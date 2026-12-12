@@ -1,8 +1,8 @@
-网易云ncm文件转mp3/flac windows终端工具
+网易云 NCM 文件转 MP3/FLAC 工具
 =======
 
 
-Windows终端下，将网易云音乐下载的NCM加密文件转化为MP3/Flac文件。支持批量转换，支持多线程。
+Windows 和 macOS 终端工具，支持批量转换和多线程。图形界面仅支持 Windows。
 
 # 编译
 
@@ -14,14 +14,17 @@ Windows终端下，将网易云音乐下载的NCM加密文件转化为MP3/Flac�
 
 2. 编译
 
-   > 需要windows已安装好make，gcc等工具（安装MSYS2或MinGW或Cygwin等）
+   - Windows：使用带 GCC、make 和 windres 的 MSYS2/MinGW 环境。默认构建 `ncm2dump.exe` 和 `ncm2dump_gui.exe`。
+   - macOS：使用 Xcode Command Line Tools（尚未安装时运行 `xcode-select --install`）。默认只构建 `ncm2dump`，无需安装额外库。
 
    ```bash
-   cd ncm2dump
+   cd ncmdump_windows
    make
    ```
 
 # 使用
+
+单文件转换默认输出到当前目录，`-d` 模式输出到指定目录。macOS 下已存在的输出文件不会被覆盖。默认保留源文件。
 
 1. 直接使用 ./ncm2dump xxx.ncm
 
@@ -55,7 +58,7 @@ Options:
         -h                   display HELP and EXIT
         -j [N]               start N threads to convert
         -d <Directory>       batch convert ncm in a specified <directory>
-        -o <file>            place out file in <file>
+        -x                   delete source ncm file after successful conversion
 ```
 
 # 3-rd LIB使用

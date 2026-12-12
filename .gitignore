@@ -2,6 +2,7 @@
 *.flac
 *.mp3
 *.exe
+/ncm2dump
 *.o
 nul
 scripts/
